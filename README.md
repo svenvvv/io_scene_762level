@@ -22,7 +22,7 @@ Finicky and crashes upon load, but it does get ingame if you swap out the vanill
 
 Since this is WIP then I'll just give a quick overview:
 
-* Create meshes, unwrap and assing materials with textures;
+* Create meshes, unwrap and assign materials with textures;
 * Each mesh may have only one material with one texture;
 * Draw a box around the world with the object name prefix `LEVELCAMPHYS`, the camera will be contained in this box;
 * Create a couple of empties with circle shapes and prefix them `exit`, the level entry-exit points will be placed there.

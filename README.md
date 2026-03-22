@@ -2,19 +2,20 @@
 
 Mostly just a proof-of-concept, don't expect too much. Still lots of things missing or not 100% correctly implemented.
 
+No real gameplay possible, since that's driven inside the E6 script VM and we can't call into the VM to register custom sectors.
+
 ![Screenshot](/img/shot1.jpg)
 
 ## Usage
 
-1. Install [this .X model exporter plugin](https://github.com/svenvvv/io_scene_directx);
-2. Download this add-on (green "Code" button -> "Download ZIP");
-3. Install this add-on into Blender
-4. Create a level scene (see below);
-5. Configure the exporter (3D-View -> Tools -> 7.62 Sector Tools);
-6. Click "Export Sector Data" (can take a while on larger scenes);
-7. Click "Run Build";
-8. Click "Package Sector";
-9. The resulting map files will be in the input directory under "build".
+1. Download this add-on (green "Code" button -> "Download ZIP");
+2. Install this add-on into Blender
+3. Create a level scene (see below);
+4. Configure the exporter (3D-View -> Tools -> 7.62 Sector Tools);
+5. Click "Export Sector Data" (can take a while on larger scenes);
+6. Click "Run Build";
+7. Click "Package Sector";
+8. The resulting map files will be in the input directory under "build".
 
 You can import `.places` files from base game sectors using the `File -> Import -> 7.62 Places` option.
 

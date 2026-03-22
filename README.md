@@ -33,10 +33,8 @@ Settings:
 | Setting             | Description                                                                                |
 |---------------------|--------------------------------------------------------------------------------------------|
 | Engine bin          | Engine binary (the .exe file), e.g. HLA.exe or E6.exe                                      |
-| Build args          | Build arguments. Leave empty unless you know why you need it. `%command%`                  |
-|                     | `%command%` will be replaced with build command.  Useful for running the build under Wine. |
-| Post-Package Script | Script to execute after packaging. Called with the sector name and export dir as arguments.|
-|                     | You can use it to automate copying over files to their locations in game data.             |
+| Build args          | Build arguments. Leave empty unless you know why you need it. <br> `%command%` will be replaced with build command.  Useful for running the build under Wine. |
+| Post-Package Script | Script to execute after packaging. Called with the sector name and export dir as arguments. <br> You can use it to automate copying over files to their locations in game data. |
 
 ## Creating the Blender scene
 

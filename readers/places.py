@@ -35,10 +35,11 @@ class TextReader:
     def __exit__(self, exception_type, exception_value, exception_traceback):
         return
 
-    def _read_word(self):
+    def _read_word(self, delimiter=None):
         while self._data[self._offset].isspace():
             self._offset += 1
 
+        # Skip comments
         while self._data[self._offset:].startswith("//"):
             while self._data[self._offset] != "\n":
                 self._offset += 1
@@ -46,15 +47,34 @@ class TextReader:
                 self._offset += 1
 
         start = self._offset
-        while not self._data[self._offset].isspace():
+
+        if delimiter is not None:
+            if self._data[self._offset] != delimiter:
+                return None
             self._offset += 1
+
+        if delimiter is None:
+            while not self._data[self._offset].isspace():
+                self._offset += 1
+        else:
+            while self._data[self._offset] != delimiter:
+                self._offset += 1
+            self._offset += 1
+
         return self._data[start:self._offset]
 
-    def peek_string(self):
+    def peek_string_ex(self, delimiter=None):
         off = self._offset
-        w = self._read_word()
+        w = self._read_word(delimiter=delimiter)
+        count = self._offset - off
         self._offset = off
-        return w
+        return w, count
+
+    def peek_string(self, delimiter=None):
+        return self.peek_string_ex(delimiter=delimiter)[0]
+
+    def advance(self, count):
+        self._offset += count
         
     def read_string(self):
         w = self._read_word()
@@ -90,9 +110,9 @@ def import_places(filepath: str):
             if prefix is None:
                 raise ValueError(f"Unsupported place type: {place_type}")
 
-            name = r.peek_string()
-            if name.startswith('"') and name.endswith('"'):
-                r.read_string()
+            name, count = r.peek_string_ex(delimiter='"')
+            if name is not None:
+                r.advance(count)
                 name = name[1:-1]
             else:
                 name = ""

@@ -1,7 +1,7 @@
 import bpy
 from pathlib import Path
 
-import io_scene_directx.export_x as exporter
+from .export_x import ExportFile
 from .constants import PHYS_PREFIXES
 from .utils import find_matching_prefix, validate_mesh, prepare_active_mesh_for_export
 from .writers import (
@@ -66,7 +66,7 @@ class LevelExporter:
 
             if obj.name.lower().startswith("phys"):
                 phys_meshes.append(obj)
-                exporter.ExportFile(str(self.outdir / f"{obj.name}.x"), apply_transforms=True)
+                ExportFile(str(self.outdir / f"{obj.name}.x"), apply_transforms=True)
                 continue
 
             if obj.name.lower().startswith("virt"):
@@ -88,7 +88,7 @@ class LevelExporter:
                         f"Mesh {obj.name} has multiple materials, only one material per object is supported"
                     )
 
-                exporter.ExportFile(str(self.outdir / f"{obj.name}.x"))
+                ExportFile(str(self.outdir / f"{obj.name}.x"))
 
                 if find_matching_prefix(obj.name, PHYS_PREFIXES) is not None:
                     phys_meshes.append(obj)

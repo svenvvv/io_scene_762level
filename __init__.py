@@ -16,7 +16,7 @@ from .readers.places import (
 )
 
 bl_info = {
-    "name": "7.62 Hard Life Map Tools",
+    "name": "7.62 Hard Life Sector Tools",
     "author": "",
     "version": (1, 0, 0),
     "blender": (5, 0, 0),
@@ -33,7 +33,7 @@ class SCENE762_Properties(PropertyGroup):
         subtype="DIR_PATH",
     )
     map_name: StringProperty(
-        name="Map Name",
+        name="Sector Name",
         description="Name of the map being exported",
         default="untitled",
     )
@@ -56,7 +56,7 @@ class SCENE762_Properties(PropertyGroup):
 
 class SCENE762_OT_export(Operator):
     bl_idname = "scene762.export"
-    bl_label = "Export Map Data"
+    bl_label = "Export Sector Data"
     bl_description = "Export the current scene as a 7.62 Hard Life level"
 
     def execute(self, context):
@@ -156,7 +156,7 @@ class SCENE762_OT_build(Operator):
 
 class SCENE762_OT_package(Operator):
     bl_idname = "scene762.package"
-    bl_label = "Package Map"
+    bl_label = "Package Sector"
     bl_description = "Compress output files into an AZP archive"
 
     def execute(self, context):
@@ -237,7 +237,7 @@ class SCENE762_OT_settings(Operator):
 
 
 class SCENE762_PT_main(Panel):
-    bl_label = "7.62 Map Tools"
+    bl_label = "7.62 Sector Tools"
     bl_idname = "SCENE762_PT_main"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"

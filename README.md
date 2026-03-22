@@ -1,6 +1,8 @@
 # 7.62 High Calibre/Hard Life Sector Tools
 
-WIP
+Mostly just a proof-of-concept, don't expect too much. Still lots of things missing or not 100% correctly implemented.
+
+![Screenshot](/img/shot1.jpg)
 
 ## Usage
 
@@ -15,6 +17,8 @@ WIP
 9. The resulting map files will be in the input directory under "build".
 
 You can import `.places` files from base game sectors using the `File -> Import -> 7.62 Places` option.
+
+Also see the example Blender sector scene in [GitHub Releases](https://github.com/svenvvv/io_scene_762level/releases).
 
 ## Configuring the add-on
 

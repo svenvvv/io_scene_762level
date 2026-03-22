@@ -7,10 +7,10 @@ from mathutils import Vector
 def generate_marks_output(filepath, object_name="NAVMESH", old_format=False):
     obj = bpy.data.objects.get(object_name)
     if obj is None:
-        raise Error(f"Error: Object '{object_name}' not found in scene.")
+        raise ValueError(f"Error: Object '{object_name}' not found in scene.")
 
     if obj.type != "MESH":
-        raise Error(f"Error: Object '{object_name}' is not a mesh.")
+        raise ValueError(f"Error: Object '{object_name}' is not a mesh.")
 
     depsgraph = bpy.context.evaluated_depsgraph_get()
     eval_obj = obj.evaluated_get(depsgraph)

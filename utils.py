@@ -15,6 +15,8 @@ def find_matching_prefix(input_str: str, prefixes):
 
 def validate_mesh(mesh):
     for material in mesh.materials:
+        if material is None:
+            continue
         if not material.use_nodes:
             raise NotImplementedError("Only meshes using nodes are supported")
 

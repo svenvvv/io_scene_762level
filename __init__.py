@@ -6,8 +6,14 @@ import os
 from pathlib import Path
 from bpy.props import StringProperty
 from bpy.types import PropertyGroup, Operator, Panel
+
 from .level_export import LevelExporter
 from .azp import AzpInputFile, create_azp_archive
+
+from .readers.places import (
+    SCENE762_OT_import_places,
+    menu_func_import as places_menu_func,
+)
 
 bl_info = {
     "name": "7.62 Hard Life Map Tools",
@@ -173,7 +179,10 @@ class SCENE762_OT_package(Operator):
         archive_path = builddir / f"{level_name}.azp"
 
         shutil.copy(outdir / "MeshBase.dat", builddir / f"{level_name}_geom.mesh")
-        shutil.copy(outdir / "PhysicsGeom" / "MeshBase.dat", builddir / f"{level_name}_phys.mesh")
+        shutil.copy(
+            outdir / "PhysicsGeom" / "MeshBase.dat",
+            builddir / f"{level_name}_phys.mesh",
+        )
 
         # Overwrite the engine-built (placeholder) with our ready-to-go marks, goes into azp
         shutil.copy(basedir / "export" / "marks.cp.export", outdir / "MARKS.CP")
@@ -196,9 +205,7 @@ class SCENE762_OT_package(Operator):
             return {"CANCELLED"}
 
         # Copy over files from export that skip the level build process
-        files_to_copy = [
-            (f"{level_name}.ini.places", f"{level_name}.ini.places")
-        ]
+        files_to_copy = [(f"{level_name}.ini.places", f"{level_name}.ini.places")]
         for i, o in files_to_copy:
             shutil.copy(basedir / "export" / i, basedir / "build" / o)
 
@@ -257,6 +264,7 @@ classes = (
     SCENE762_OT_package,
     SCENE762_OT_settings,
     SCENE762_PT_main,
+    SCENE762_OT_import_places,
 )
 
 
@@ -264,9 +272,11 @@ def register():
     for cls in classes:
         bpy.utils.register_class(cls)
     bpy.types.Scene.scene762_props = bpy.props.PointerProperty(type=SCENE762_Properties)
+    bpy.types.TOPBAR_MT_file_import.append(places_menu_func)
 
 
 def unregister():
+    bpy.types.TOPBAR_MT_file_import.remove(places_menu_func)
     del bpy.types.Scene.scene762_props
     for cls in reversed(classes):
         bpy.utils.unregister_class(cls)
